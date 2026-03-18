@@ -1,0 +1,592 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-y2k-pink: var(--y2k-pink);
+  --color-y2k-lime: var(--y2k-lime);
+  --color-y2k-blue: var(--y2k-blue);
+  --color-y2k-yellow: var(--y2k-yellow);
+  --color-y2k-lavender: var(--y2k-lavender);
+  --color-y2k-coral: var(--y2k-coral);
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Y2K Warm Cream Base */
+  --background: #FFF8F0;
+  --foreground: #1a1a2e;
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a2e;
+  --primary: #FF2E97;
+  --primary-foreground: #ffffff;
+  --secondary: #F0E6FF;
+  --secondary-foreground: #6B21A8;
+  --muted: #FFF0F5;
+  --muted-foreground: #78716c;
+  --accent: #E0F7FF;
+  --accent-foreground: #0369a1;
+  --destructive: #FF4444;
+  --border: #1a1a2e;
+  --input: #1a1a2e;
+  --ring: #FF2E97;
+  --chart-1: #FF2E97;
+  --chart-2: #00D4FF;
+  --chart-3: #B8FF00;
+  --chart-4: #FFE600;
+  --chart-5: #C8A2FF;
+  --sidebar: #FFF0F5;
+  --sidebar-foreground: #1a1a2e;
+  --sidebar-primary: #FF2E97;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #E0F7FF;
+  --sidebar-accent-foreground: #0369a1;
+  --sidebar-border: #1a1a2e;
+  --sidebar-ring: #FF2E97;
+
+  /* Y2K Palette */
+  --y2k-pink: #FF2E97;
+  --y2k-lime: #B8FF00;
+  --y2k-blue: #00D4FF;
+  --y2k-yellow: #FFE600;
+  --y2k-lavender: #C8A2FF;
+  --y2k-coral: #FF6B6B;
+}
+
+.dark {
+  --background: #0f0f1a;
+  --foreground: #f0e6ff;
+  --card: #1a1a2e;
+  --card-foreground: #f0e6ff;
+  --popover: #1a1a2e;
+  --popover-foreground: #f0e6ff;
+  --primary: #FF2E97;
+  --primary-foreground: #ffffff;
+  --secondary: #2a1a3e;
+  --secondary-foreground: #C8A2FF;
+  --muted: #1a1a2e;
+  --muted-foreground: #a8a2b8;
+  --accent: #0f2a3a;
+  --accent-foreground: #00D4FF;
+  --destructive: #FF4444;
+  --border: rgba(255,255,255,0.15);
+  --input: rgba(255,255,255,0.15);
+  --ring: #FF2E97;
+  --chart-1: #FF2E97;
+  --chart-2: #00D4FF;
+  --chart-3: #B8FF00;
+  --chart-4: #FFE600;
+  --chart-5: #C8A2FF;
+  --sidebar: #1a1a2e;
+  --sidebar-foreground: #f0e6ff;
+  --sidebar-primary: #FF2E97;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0f2a3a;
+  --sidebar-accent-foreground: #00D4FF;
+  --sidebar-border: rgba(255,255,255,0.15);
+  --sidebar-ring: #FF2E97;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Focus styles for accessibility */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply absolute -top-10 left-4 z-50 bg-primary text-white px-4 py-2 transition-all;
+  }
+  .skip-link:focus {
+    @apply top-4;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   CUSTOM SCROLLBAR - Y2K style
+   ═══════════════════════════════════════════════ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #FFF0F5; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF2E97, #C8A2FF);
+  border-radius: 999px;
+  border: 2px solid #FFF0F5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FF2E97, #00D4FF);
+}
+
+/* ═══════════════════════════════════════════════
+   NOTEBOOK / GRID PAPER BACKGROUND
+   ═══════════════════════════════════════════════ */
+.paper-bg {
+  background-color: #FFF8F0;
+  background-image:
+    linear-gradient(#FFD6E8 1px, transparent 1px),
+    linear-gradient(90deg, #FFD6E8 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.dots-bg {
+  background-image: radial-gradient(circle, #FFB6D9 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ═══════════════════════════════════════════════
+   POLAROID CARD
+   ═══════════════════════════════════════════════ */
+.polaroid {
+  background: #ffffff;
+  border: 3px solid #1a1a2e;
+  border-radius: 4px;
+  padding: 12px 12px 40px 12px;
+  box-shadow:
+    4px 4px 0px #1a1a2e,
+    8px 8px 0px rgba(200, 162, 255, 0.3);
+  position: relative;
+}
+.polaroid::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1a1a2e 0px,
+    #1a1a2e 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  opacity: 0.2;
+}
+
+/* ═══════════════════════════════════════════════
+   STICKER STYLES
+   ═══════════════════════════════════════════════ */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  border: 2.5px solid #1a1a2e;
+  box-shadow: 2px 2px 0px #1a1a2e;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: default;
+}
+.sticker:hover {
+  transform: translateY(-2px) rotate(-2deg);
+  box-shadow: 3px 3px 0px #1a1a2e;
+}
+
+.sticker-pink {
+  background: #FF2E97;
+  color: #ffffff;
+}
+.sticker-lime {
+  background: #B8FF00;
+  color: #1a1a2e;
+}
+.sticker-blue {
+  background: #00D4FF;
+  color: #1a1a2e;
+}
+.sticker-yellow {
+  background: #FFE600;
+  color: #1a1a2e;
+}
+.sticker-lavender {
+  background: #C8A2FF;
+  color: #1a1a2e;
+}
+.sticker-coral {
+  background: #FF6B6B;
+  color: #ffffff;
+}
+.sticker-white {
+  background: #ffffff;
+  color: #1a1a2e;
+}
+
+/* ═══════════════════════════════════════════════
+   WASHI TAPE - decorative tape strips
+   ═══════════════════════════════════════════════ */
+.tape {
+  position: absolute;
+  width: 100px;
+  height: 28px;
+  opacity: 0.85;
+  z-index: 10;
+}
+.tape-pink {
+  background: repeating-linear-gradient(
+    45deg,
+    #FF2E97,
+    #FF2E97 4px,
+    #FF6BB5 4px,
+    #FF6BB5 8px
+  );
+}
+.tape-blue {
+  background: repeating-linear-gradient(
+    45deg,
+    #00D4FF,
+    #00D4FF 4px,
+    #66E5FF 4px,
+    #66E5FF 8px
+  );
+}
+.tape-yellow {
+  background: repeating-linear-gradient(
+    45deg,
+    #FFE600,
+    #FFE600 4px,
+    #FFF066 4px,
+    #FFF066 8px
+  );
+}
+.tape-lavender {
+  background: repeating-linear-gradient(
+    45deg,
+    #C8A2FF,
+    #C8A2FF 4px,
+    #DDC6FF 4px,
+    #DDC6FF 8px
+  );
+}
+
+/* ═══════════════════════════════════════════════
+   CHUNKY CARD - Y2K bordered card
+   ═══════════════════════════════════════════════ */
+.card-chunky {
+  background: #ffffff;
+  border: 3px solid #1a1a2e;
+  border-radius: 16px;
+  box-shadow: 5px 5px 0px #1a1a2e;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+.card-chunky:hover {
+  transform: translateY(-3px);
+  box-shadow: 7px 7px 0px #1a1a2e;
+}
+
+.card-chunky-pink {
+  border-color: #FF2E97;
+  box-shadow: 5px 5px 0px #FF2E97;
+}
+.card-chunky-pink:hover {
+  box-shadow: 7px 7px 0px #FF2E97;
+}
+
+.card-chunky-blue {
+  border-color: #00D4FF;
+  box-shadow: 5px 5px 0px #00D4FF;
+}
+.card-chunky-blue:hover {
+  box-shadow: 7px 7px 0px #00D4FF;
+}
+
+.card-chunky-lime {
+  border-color: #B8FF00;
+  box-shadow: 5px 5px 0px #B8FF00;
+}
+.card-chunky-lime:hover {
+  box-shadow: 7px 7px 0px #B8FF00;
+}
+
+.card-chunky-lavender {
+  border-color: #C8A2FF;
+  box-shadow: 5px 5px 0px #C8A2FF;
+}
+.card-chunky-lavender:hover {
+  box-shadow: 7px 7px 0px #C8A2FF;
+}
+
+/* ═══════════════════════════════════════════════
+   CHUNKY BUTTONS
+   ═══════════════════════════════════════════════ */
+.btn-chunky {
+  border: 3px solid #1a1a2e;
+  border-radius: 999px;
+  font-weight: 800;
+  box-shadow: 3px 3px 0px #1a1a2e;
+  transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 13px;
+}
+.btn-chunky:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0px #1a1a2e;
+}
+.btn-chunky:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0px #1a1a2e;
+}
+
+.btn-chunky-pink {
+  background: #FF2E97;
+  color: #ffffff;
+}
+.btn-chunky-blue {
+  background: #00D4FF;
+  color: #1a1a2e;
+}
+.btn-chunky-lime {
+  background: #B8FF00;
+  color: #1a1a2e;
+}
+.btn-chunky-yellow {
+  background: #FFE600;
+  color: #1a1a2e;
+}
+.btn-chunky-white {
+  background: #ffffff;
+  color: #1a1a2e;
+}
+.btn-chunky-lavender {
+  background: #C8A2FF;
+  color: #1a1a2e;
+}
+
+/* ═══════════════════════════════════════════════
+   STAMP / BADGE - rotated sticker effect
+   ═══════════════════════════════════════════════ */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  font-weight: 900;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transform: rotate(-6deg);
+  opacity: 0.9;
+}
+
+/* ═══════════════════════════════════════════════
+   STAR DOODLE - decorative element
+   ═══════════════════════════════════════════════ */
+.doodle-star {
+  display: inline-block;
+  position: relative;
+}
+.doodle-star::before {
+  content: "✦";
+  position: absolute;
+  font-size: 14px;
+  color: #FFE600;
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.5; transform: scale(0.8) rotate(15deg); }
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS - bouncy, wobbly, Y2K energy
+   ═══════════════════════════════════════════════ */
+@keyframes wobble {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(1deg); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  50% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+  70% { transform: scale(0.95) rotate(-1deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes slide-up-bounce {
+  0% { transform: translateY(30px); opacity: 0; }
+  60% { transform: translateY(-5px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes rainbow-border {
+  0% { border-color: #FF2E97; box-shadow: 5px 5px 0px #FF2E97; }
+  25% { border-color: #00D4FF; box-shadow: 5px 5px 0px #00D4FF; }
+  50% { border-color: #B8FF00; box-shadow: 5px 5px 0px #B8FF00; }
+  75% { border-color: #C8A2FF; box-shadow: 5px 5px 0px #C8A2FF; }
+  100% { border-color: #FF2E97; box-shadow: 5px 5px 0px #FF2E97; }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(-4px) rotate(-1deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-wobble { animation: wobble 3s ease-in-out infinite; }
+.animate-bounce-in { animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-slide-up { animation: slide-up-bounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.animate-rainbow { animation: rainbow-border 4s linear infinite; }
+.animate-float-gentle { animation: float-gentle 4s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up { animation: fade-in-up 0.3s ease-out forwards; }
+
+/* ═══════════════════════════════════════════════
+   GRADIENT TEXT - Y2K style
+   ═══════════════════════════════════════════════ */
+.text-y2k-gradient {
+  background: linear-gradient(135deg, #FF2E97, #C8A2FF, #00D4FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-y2k-fire {
+  background: linear-gradient(135deg, #FF2E97, #FF6B6B, #FFE600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════
+   DECORATIVE SHAPES - floating Y2K elements
+   ═══════════════════════════════════════════════ */
+.y2k-shape {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.y2k-star {
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-bottom: 20px solid #FFE600;
+}
+
+.y2k-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #FF2E97;
+}
+
+.y2k-squiggle {
+  width: 40px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #B8FF00 0px,
+    #B8FF00 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════════════ */
+::selection {
+  background: #FF2E97;
+  color: #ffffff;
+}
+
+/* ═══════════════════════════════════════════════
+   ZIGZAG DIVIDER
+   ═══════════════════════════════════════════════ */
+.zigzag-divider {
+  height: 12px;
+  background: linear-gradient(135deg, #FF2E97 25%, transparent 25%) -14px 0,
+    linear-gradient(225deg, #FF2E97 25%, transparent 25%) -14px 0,
+    linear-gradient(315deg, #FF2E97 25%, transparent 25%),
+    linear-gradient(45deg, #FF2E97 25%, transparent 25%);
+  background-size: 28px 12px;
+  background-color: transparent;
+}
+
+/* ═══════════════════════════════════════════════
+   PROFILE AVATAR FRAME
+   ═══════════════════════════════════════════════ */
+.avatar-frame {
+  border: 3px solid #1a1a2e;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #FF2E97, #FFE600, #00D4FF, #C8A2FF);
+  background-size: 300% 300%;
+  animation: gradient-spin 4s ease infinite;
+}
+
+@keyframes gradient-spin {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
